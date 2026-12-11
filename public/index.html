@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Royale 2D</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Phaser.js desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <!-- Socket.io client -->
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- PANTALLA DE LOGIN -->
+    <!-- ============================================ -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1 class="game-title">⚔️ BATTLE ROYALE 2D</h1>
+            <p class="subtitle">16 jugadores • Último en pie gana</p>
+            <div class="login-form">
+                <input type="text" id="username-input" placeholder="Tu nombre de guerrero..." maxlength="20" autocomplete="off">
+                <button id="play-btn" class="btn btn-primary">🎮 JUGAR</button>
+            </div>
+            <div class="login-info">
+                <p>🌐 Servidor: <span id="server-status">Conectando...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANTALLA DE LOBBY -->
+    <!-- ============================================ -->
+    <div id="lobby-screen" class="screen">
+        <div class="lobby-container">
+            <h2>🏠 Sala de Espera</h2>
+            <div class="lobby-info">
+                <div class="lobby-stat">
+                    <span class="stat-label">Sala:</span>
+                    <span id="lobby-room-id" class="stat-value">---</span>
+                </div>
+                <div class="lobby-stat">
+                    <span class="stat-label">Jugadores:</span>
+                    <span id="lobby-player-count" class="stat-value">0/16</span>
+                </div>
+                <div class="lobby-stat">
+                    <span class="stat-label">Tu ELO:</span>
+                    <span id="lobby-elo" class="stat-value">1000</span>
+                </div>
+                <div class="lobby-stat">
+                    <span class="stat-label">Nivel:</span>
+                    <span id="lobby-level" class="stat-value">1</span>
+                </div>
+            </div>
+            <div class="lobby-players">
+                <h3>Jugadores en sala:</h3>
+                <ul id="lobby-player-list"></ul>
+            </div>
+            <div class="lobby-countdown" id="lobby-countdown" style="display:none;">
+                <p>⏱️ La partida comienza en: <span id="countdown-number">5</span>s</p>
+            </div>
+            <div class="lobby-waiting" id="lobby-waiting">
+                <div class="spinner"></div>
+                <p>Buscando jugadores...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANTALLA DEL JUEGO (HELICÓPTERO + BATALLA) -->
+    <!-- ============================================ -->
+    <div id="game-screen" class="screen">
+        <div id="game-container"></div>
+        
+        <!-- HUD Overlay -->
+        <div id="game-hud" style="display:none;">
+            <!-- Barra superior -->
+            <div class="hud-top">
+                <div class="hud-alive">
+                    <span>👥 Vivos: </span><span id="hud-alive-count">16</span>
+                </div>
+                <div class="hud-zone-timer" id="hud-zone-info">
+                    Zona segura
+                </div>
+                <div class="hud-kills">
+                    <span>💀 Kills: </span><span id="hud-kills">0</span>
+                </div>
+            </div>
+
+            <!-- Barra inferior -->
+            <div class="hud-bottom">
+                <div class="hud-health-bar">
+                    <div class="health-fill" id="health-fill"></div>
+                    <span class="health-text" id="health-text">100</span>
+                </div>
+                <div class="hud-armor-bar">
+                    <div class="armor-fill" id="armor-fill"></div>
+                    <span class="armor-text" id="armor-text">0</span>
+                </div>
+                <div class="hud-weapon">
+                    <span id="hud-weapon-name">Sin arma</span>
+                    <span id="hud-ammo">0</span>
+                </div>
+            </div>
+
+            <!-- Kill Feed -->
+            <div id="kill-feed"></div>
+
+            <!-- Minimap -->
+            <div id="minimap">
+                <canvas id="minimap-canvas" width="150" height="150"></canvas>
+            </div>
+
+            <!-- Botón de salto (fase helicóptero) -->
+            <div id="jump-btn-container" style="display:none;">
+                <button id="jump-btn" class="btn btn-jump">🪂 SALTAR</button>
+            </div>
+
+            <!-- Indicador de paracaídas -->
+            <div id="parachute-indicator" style="display:none;">
+                <p>🪂 Cayendo...</p>
+                <p class="sub">Click para dirigirte al punto</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANTALLA DE RESULTADOS -->
+    <!-- ============================================ -->
+    <div id="results-screen" class="screen">
+        <div class="results-container">
+            <h1 id="results-title">🏆 Partida Terminada</h1>
+            <div class="results-summary">
+                <div class="result-item">
+                    <span class="result-label">Posición:</span>
+                    <span id="result-position" class="result-value">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Kills:</span>
+                    <span id="result-kills" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">ELO +</span>
+                    <span id="result-elo-gain" class="result-value elo-gain">+0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Nuevo ELO:</span>
+                    <span id="result-new-elo" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Nivel:</span>
+                    <span id="result-level" class="result-value">1</span>
+                </div>
+            </div>
+            <div class="results-table">
+                <h3>Clasificación Final</h3>
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Jugador</th>
+                            <th>Kills</th>
+                            <th>ELO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody"></tbody>
+                </table>
+            </div>
+            <button id="play-again-btn" class="btn btn-primary">🔄 JUGAR DE NUEVO</button>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notifications"></div>
+
+    <!-- Cargar lógica del juego -->
+    <script src="game.js"></script>
+</body>
+</html>

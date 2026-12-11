@@ -1,0 +1,665 @@
+/* ============================================
+   BATTLE ROYALE 2D - ESTILOS
+   ============================================ */
+
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0f;
+    color: #ffffff;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ============================================
+   PANTALLAS
+   ============================================ */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 10;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   LOGIN SCREEN
+   ============================================ */
+#login-screen {
+    background: linear-gradient(135deg, #0a0a2e 0%, #1a0a3e 50%, #0a1a2e 100%);
+    flex-direction: column;
+}
+
+.login-container {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(100, 200, 255, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 60px rgba(100, 200, 255, 0.1);
+    max-width: 450px;
+    width: 90%;
+}
+
+.game-title {
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7, #ff2d55);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    text-shadow: none;
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.3); }
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.login-form input {
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    border: 2px solid rgba(100, 200, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.login-form input:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.login-form input::placeholder {
+    color: #555;
+}
+
+.login-info {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.login-info .connected {
+    color: #00ff88;
+}
+
+.login-info .disconnected {
+    color: #ff4444;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+.btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-jump {
+    background: linear-gradient(135deg, #ff6b35, #ff2d55);
+    color: white;
+    font-size: 1.5rem;
+    padding: 20px 40px;
+    box-shadow: 0 4px 30px rgba(255, 45, 85, 0.4);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.btn-jump:hover {
+    box-shadow: 0 6px 40px rgba(255, 45, 85, 0.6);
+}
+
+/* ============================================
+   LOBBY SCREEN
+   ============================================ */
+#lobby-screen {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+}
+
+.lobby-container {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(100, 200, 255, 0.2);
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.lobby-container h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.lobby-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.lobby-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.lobby-players {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.lobby-players h3 {
+    color: #aaa;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.lobby-players ul {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.lobby-players li {
+    padding: 8px 12px;
+    margin: 4px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.lobby-players li .player-elo {
+    color: #00d4ff;
+    font-size: 0.8rem;
+}
+
+.lobby-countdown {
+    padding: 20px;
+    background: rgba(255, 200, 0, 0.1);
+    border: 1px solid rgba(255, 200, 0, 0.3);
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.lobby-countdown p {
+    font-size: 1.2rem;
+    color: #ffc800;
+}
+
+#countdown-number {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.lobby-waiting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    color: #888;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 212, 255, 0.2);
+    border-top-color: #00d4ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   GAME SCREEN
+   ============================================ */
+#game-screen {
+    background: #000;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+}
+
+#game-container canvas {
+    display: block;
+}
+
+/* ============================================
+   HUD
+   ============================================ */
+#game-hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#game-hud button,
+#game-hud .clickable {
+    pointer-events: all;
+}
+
+/* HUD Top */
+.hud-top {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-alive, .hud-kills, .hud-zone-timer {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.hud-alive { color: #00ff88; }
+.hud-kills { color: #ff4444; }
+.hud-zone-timer { color: #ffc800; }
+
+/* HUD Bottom */
+.hud-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.hud-health-bar, .hud-armor-bar {
+    width: 200px;
+    height: 25px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0040, #ff4444);
+    border-radius: 12px;
+    transition: width 0.3s;
+    width: 100%;
+}
+
+.armor-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0066ff, #00aaff);
+    border-radius: 12px;
+    transition: width 0.3s;
+    width: 0%;
+}
+
+.health-text, .armor-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.hud-weapon {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#hud-weapon-name {
+    color: #ffc800;
+    font-weight: bold;
+}
+
+#hud-ammo {
+    color: #fff;
+}
+
+/* Kill Feed */
+#kill-feed {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 300px;
+}
+
+.kill-entry {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    animation: fadeIn 0.3s ease;
+    border-left: 3px solid #ff4444;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Minimap */
+#minimap {
+    position: absolute;
+    bottom: 70px;
+    right: 20px;
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#minimap-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* Jump Button */
+#jump-btn-container {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: all;
+}
+
+/* Parachute Indicator */
+#parachute-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#parachute-indicator p {
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+#parachute-indicator .sub {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* ============================================
+   RESULTS SCREEN
+   ============================================ */
+#results-screen {
+    background: linear-gradient(135deg, #0a0a2e 0%, #1a0a3e 50%, #0a1a2e 100%);
+}
+
+.results-container {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(100, 200, 255, 0.3);
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.results-container h1 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #ffc800;
+}
+
+.results-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.result-label {
+    color: #888;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.result-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.result-value.elo-gain {
+    color: #00ff88;
+}
+
+.results-table {
+    margin-bottom: 25px;
+}
+
+.results-table h3 {
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+.results-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.results-table th, .results-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.results-table th {
+    color: #888;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.results-table td {
+    font-size: 0.9rem;
+}
+
+.results-table tr.highlight {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+/* ============================================
+   NOTIFICACIONES
+   ============================================ */
+#notifications {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.notification {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    animation: notifIn 0.3s ease, notifOut 0.3s ease 2.7s forwards;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.notification.info {
+    background: rgba(0, 150, 255, 0.9);
+    color: white;
+}
+
+.notification.success {
+    background: rgba(0, 200, 100, 0.9);
+    color: white;
+}
+
+.notification.warning {
+    background: rgba(255, 180, 0, 0.9);
+    color: white;
+}
+
+.notification.damage {
+    background: rgba(255, 50, 50, 0.9);
+    color: white;
+}
+
+@keyframes notifIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes notifOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 600px) {
+    .game-title {
+        font-size: 1.8rem;
+    }
+    
+    .hud-top {
+        font-size: 0.8rem;
+        padding: 8px 15px;
+        gap: 10px;
+    }
+    
+    .hud-health-bar, .hud-armor-bar {
+        width: 120px;
+        height: 20px;
+    }
+    
+    .hud-bottom {
+        gap: 8px;
+    }
+    
+    #minimap {
+        width: 100px;
+        height: 100px;
+    }
+}

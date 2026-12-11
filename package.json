@@ -1,0 +1,16 @@
+{
+  "name": "battle-royale-2d",
+  "version": "1.0.0",
+  "description": "Juego 2D Battle Royale multijugador con Phaser.js y Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4",
+    "uuid": "^9.0.1"
+  }
+}
